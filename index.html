@@ -435,6 +435,11 @@ function setAud(a){
 $('#tog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAud(b.dataset.a)});
 let saved='all';try{saved=localStorage.getItem('az-aud2')||'all'}catch(_){}
 setAud(pitch[saved]?saved:'all');
+
+/* always open at the top, even if the address ends in #section or the browser remembers a scroll position */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const toTop=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0)};
+toTop();addEventListener('load',toTop);addEventListener('pageshow',e=>{if(e.persisted)toTop()});
 }
 </script>
 </body>
