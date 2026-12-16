@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athena Zitti, lab and stage</title>
+<meta name="claude:search" content="A Y2K, Tumblr-style personal blog that works as a portfolio for a protein scientist who also works in live music events and writes about Asian music. A glossy sky-blue header with chrome bubble lettering, bubbles and sparkles sits above a sidebar profile and a feed of posts: projects, a lab notebook, a gig diary, skill tags, publications, photo sets and an ask box. Visitors pick a tag (everything, lab or stage) to reorder the feed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#bfe4ff,#0c1733);--bg2:light-dark(#e6f5ff,#13224a);--post:light-dark(#ffffff,#16244a);--ink:light-dark(#14213d,#eef4ff);--mute:light-dark(#4a5878,#b4c3e6);--line:light-dark(#14213d,#9fb4e8);
+--pk:#ff4f9a;--pkL:light-dark(#ffe0ee,#4a1d38);--bl:#2a6cff;--blL:light-dark(#dde8ff,#1c3270);--lm:#c8f53b;--co:#ff5a3c;--coL:light-dark(#ffe3dc,#4a241c);
+--chrome:linear-gradient(180deg,#ffffff 0%,#dfe7f1 45%,#aebbcc 52%,#eef3f9 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;background:var(--bg);
+  background-image:radial-gradient(light-dark(#ffffffaa,#ffffff22) 1.2px,transparent 1.6px);background-size:26px 26px}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{margin:0;line-height:1.05}
+:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+
+/* top bar, like a dashboard */
+.top{position:sticky;top:0;z-index:5;background:var(--chrome);border-bottom:2px solid var(--line);color:#14213d}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px max(4vw,16px)}
+.url{font:400 20px "Bagel Fat One",Nunito,sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.url svg{width:28px;height:30px;shape-rendering:crispEdges;flex:none}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav a{flex:none;text-decoration:none;font-weight:800;font-size:15px;padding:10px 12px;border-radius:999px}
+.top nav a:hover{background:#ffffffaa}
+.ask{flex:none;text-decoration:none;font-weight:900;font-size:15px;padding:10px 18px;border-radius:999px;border:2px solid #14213d;color:#fff;
+  background:linear-gradient(180deg,#ff8fc0,#ff4f9a 55%,#e8317f);box-shadow:inset 0 2px 0 #ffffff80,0 3px 0 #14213d}
+@media(max-width:760px){.top nav{display:none}}
+
+/* header banner */
+.hdr{position:relative;overflow:hidden;border-bottom:2px solid var(--line);
+  background:linear-gradient(180deg,light-dark(#7cc8ff,#0b1f5c) 0%,light-dark(#d9f0ff,#1d3d8f) 100%)}
+.hdr svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hdr .in{position:relative;max-width:1180px;margin:0 auto;min-height:clamp(260px,42vh,420px);padding:28px max(4vw,16px) 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px}
+.title{font:400 clamp(48px,9vw,112px)/.95 "Bagel Fat One",Nunito,sans-serif;letter-spacing:.01em;margin:0;
+  background:linear-gradient(180deg,#ffffff 0%,#f2f6fb 40%,#9fb2c8 50%,#ffffff 62%,#dbe5f0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:2px #14213d;paint-order:stroke fill;filter:drop-shadow(4px 5px 0 #14213d)}
+.tag1{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.tag1 span{font-weight:900;font-size:15px;padding:6px 14px;border-radius:999px;border:2px solid #14213d;background:#fff;color:#14213d;box-shadow:0 3px 0 #14213d}
+.tag1 span:nth-child(1){background:#ffd3e6}.tag1 span:nth-child(2){background:#d4e2ff}.tag1 span:nth-child(3){background:var(--lm)}
+.stickers{display:flex;gap:14px;align-items:flex-end}
+.bub{width:clamp(110px,15vw,170px);aspect-ratio:1;border-radius:50%;border:2.5px solid #14213d;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 32% 28%,#ffffff 0 12%,#ffffffcc 13%,transparent 34%),radial-gradient(circle at 50% 60%,#fff 0,#e3f1ff 60%,#a9d3ff 100%);box-shadow:5px 6px 0 #14213d}
+.bub.b2{width:clamp(90px,12vw,135px);background:radial-gradient(circle at 32% 28%,#ffffff 0 12%,#ffffffcc 13%,transparent 34%),radial-gradient(circle at 50% 60%,#fff 0,#ffe3f0 60%,#ffb0d3 100%)}
+.bub svg{width:56%;height:auto;shape-rendering:crispEdges}
+.bub small{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;font-weight:900;font-size:13px;background:var(--lm);color:#14213d;border:2px solid #14213d;border-radius:999px;padding:2px 10px}
+@media(max-width:700px){.hdr .in{grid-template-columns:minmax(0,1fr)}.stickers{justify-content:flex-start;margin-top:6px}}
+
+/* marquee */
+.tick{background:#14213d;color:#fff;border-bottom:2px solid var(--line);overflow:hidden;white-space:nowrap;font-weight:800;font-size:15px}
+.tick div{display:inline-block;padding:9px 0;animation:tk 60s linear infinite}
+.tick span{margin:0 14px}.tick i{color:var(--pk);font-style:normal}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* layout */
+.page{max-width:1080px;margin:0 auto;padding:clamp(22px,3vw,40px) max(4vw,16px) 40px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:start}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr)}}
+
+/* sidebar */
+.side{display:grid;gap:18px}
+.card{background:var(--post);border:2px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);padding:20px}
+.prof{text-align:center}
+.av{width:132px;aspect-ratio:1;margin:0 auto 12px;border-radius:50%;border:3px solid #14213d;box-shadow:0 0 0 5px #fff,0 0 0 7px #14213d;background:url(img/profile.jpg) center/cover no-repeat}
+.prof h2{font:400 28px "Bagel Fat One",Nunito,sans-serif}
+.prof .dr{display:inline-block;margin-top:6px;font-weight:900;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--lm);color:#14213d;border:2px solid #14213d}
+.prof p{margin:10px 0 0;color:var(--mute);font-size:15px}
+.side h3{font:900 15px Nunito,sans-serif;margin-bottom:10px}
+.filt{display:flex;flex-wrap:wrap;gap:8px}
+.filt button{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:#14213d;color:#fff;border-color:#14213d;box-shadow:inset 0 0 0 2px var(--pk)}
+:root[data-theme=dark] .filt button[aria-pressed=true]{background:#fff;color:#14213d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .filt button[aria-pressed=true]{background:#fff;color:#14213d}}
+.filt+p{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.facts li{display:flex;gap:10px}.facts li::before{content:"✦";color:var(--pk);flex:none}
+.links{display:grid;gap:8px}
+.gbtn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #14213d;font-weight:900;text-decoration:none;color:#14213d;background:var(--chrome);box-shadow:0 3px 0 #14213d}
+.gbtn:hover{filter:brightness(1.05)}
+.cvrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.cvlbl{font-weight:900;font-size:13px;color:var(--mute);margin:6px 0 -2px;text-align:center}
+.gbtn.lm{background:linear-gradient(180deg,#eaff9a,var(--lm));gap:6px;padding:0 10px}
+.gbtn.lm svg{width:16px;height:16px;flex:none}
+.gbtn.pk{color:#fff;background:linear-gradient(180deg,#ff8fc0,#ff4f9a 55%,#e8317f)}
+.b88{display:flex;flex-wrap:wrap;gap:6px}
+.b88 span{width:88px;height:31px;display:grid;place-items:center;text-align:center;font:900 11px/1.05 Nunito,sans-serif;border:1.5px solid #14213d;color:#14213d}
+.b88 span:nth-child(1){background:linear-gradient(90deg,#ff9cc6,#ffd3e6)}.b88 span:nth-child(2){background:linear-gradient(90deg,#ffb4a3,#ffe3dc)}.b88 span:nth-child(3){background:linear-gradient(90deg,#9cbcff,#dde8ff)}
+.b88 span:nth-child(4){background:linear-gradient(90deg,#c8f53b,#efffc0)}.b88 span:nth-child(5){background:var(--chrome)}.b88 span:nth-child(6){background:linear-gradient(90deg,#ffe066,#fff6c4)}
+
+/* feed */
+.feed{display:flex;flex-direction:column;gap:26px}
+.post{background:var(--post);border:2px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);overflow:hidden;transition:box-shadow .2s}
+.post.hit{box-shadow:0 5px 0 var(--line),0 0 0 4px var(--pk)}
+.post.stg.hit{box-shadow:0 5px 0 var(--line),0 0 0 4px var(--bl)}
+.ph{display:flex;align-items:center;gap:10px;padding:14px 20px 0;font-size:14px;color:var(--mute)}
+.ph .mini{width:34px;height:34px;border-radius:50%;border:2px solid #14213d;background:url(img/profile.jpg) center/cover no-repeat;flex:none}
+.ph b{color:var(--ink);font-weight:900}
+.ph .k{margin-left:auto;font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px;border:1.5px solid var(--line);flex:none}
+.lab .ph .k{background:var(--coL)}.stg .ph .k{background:var(--blL)}.both .ph .k{background:var(--pkL)}
+.pb{padding:14px 20px 18px}
+.pb h2{font:900 clamp(24px,3.2vw,30px)/1.12 Nunito,sans-serif;margin-bottom:8px}
+.pb h3{font:900 16px Nunito,sans-serif;margin:16px 0 4px}
+.pb p{margin:0 0 8px}
+.meta{font-weight:800;font-size:14px;color:var(--pk);margin:0 0 6px}
+.stg .meta{color:var(--bl)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 12px;padding:12px 20px 16px;border-top:2px dashed light-dark(#c9d6ee,#2c3f72);font-size:14px;font-weight:700;color:var(--mute)}
+.tags span::before{content:"#"}
+.pin{font-weight:900;font-size:13px;color:#14213d;background:var(--lm);border:1.5px solid #14213d;border-radius:999px;padding:2px 10px;margin-left:auto}
+.big{font:600 clamp(19px,2.4vw,22px)/1.5 Nunito,sans-serif;margin:0}
+.big b{background:linear-gradient(transparent 58%,light-dark(#ffd3e6,#6a2450) 58%)}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px}
+.tl .when{font-weight:900;font-size:14px;color:var(--pk)}
+.stg .tl .when{color:var(--bl)}
+.tl b{display:block;line-height:1.3}
+.tl p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* tag clouds */
+.cloud h3{margin:14px 0 8px}.cloud h3:first-child{margin-top:0}
+.cloud div{display:flex;flex-wrap:wrap;gap:8px}
+.cloud span{font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--coL)}
+.stg .cloud span{background:var(--blL)}
+/* papers */
+.pl{margin:0;padding-left:1.3em;display:grid;gap:12px;font-size:15px}
+.pl a{color:var(--pk);font-weight:800;overflow-wrap:anywhere}
+.quote{text-align:center;padding:30px 20px 22px;background:linear-gradient(180deg,light-dark(#fff,#16244a),light-dark(#ffe9f3,#2a1d47))}
+.quote strong{display:block;font:400 clamp(52px,9vw,84px)/1 "Bagel Fat One",Nunito,sans-serif;color:var(--pk);-webkit-text-stroke:2px #14213d;paint-order:stroke fill}
+.quote ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px;font-size:15px}
+/* photosets */
+.set{display:grid;gap:6px;padding:0 6px}
+.set figure{margin:0;position:relative}
+.set img{display:block;width:100%;height:auto;border-radius:10px;border:2px solid var(--line)}
+.set figcaption{font-weight:800;font-size:14px;padding:6px 4px 0}
+.set.m3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.set.bts{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.set .stk{display:grid;gap:10px}
+@media(max-width:560px){.set.m3{grid-template-columns:repeat(2,minmax(0,1fr))}.set.bts{grid-template-columns:repeat(2,minmax(0,1fr))}.set .stk{grid-column:1/-1}}
+.setcap{padding:14px 20px 4px;margin:0}
+/* ask */
+.asked{margin:0 0 14px;padding:14px 16px;border-radius:14px;background:var(--bg2);border:2px solid var(--line);font-weight:700}
+.asked b{color:var(--pk)}
+.fun{display:grid;gap:12px}
+.fun div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.fun svg{width:40px;height:35px;shape-rendering:crispEdges}
+.fun h3{margin:0 0 2px}.fun p{margin:0;font-size:15px}
+/* audio */
+.aud{display:flex;align-items:center;gap:16px;padding:18px 20px;background:linear-gradient(90deg,#14213d,#233a73);color:#fff}
+.play{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:linear-gradient(180deg,#ff8fc0,#ff4f9a 55%,#e8317f);text-decoration:none;color:#fff}
+.play svg{width:20px;height:20px}
+.aud b{display:block;font-size:17px}.aud span{font-size:14px;color:#c9d6ff}
+.eq{display:flex;align-items:flex-end;gap:3px;height:24px;margin-left:auto;flex:none}
+.eq i{width:5px;background:var(--lm);animation:eq 1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s;background:var(--pk)}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s;background:#8fd0ff}
+/* last.fm listening post */
+.fm .aud{gap:14px}
+.fm .cover{flex:none;width:64px;height:64px;border-radius:10px;border:2px solid #fff;background:linear-gradient(180deg,#ff8fc0,#ff4f9a 55%,#e8317f);object-fit:cover;display:grid;place-items:center}
+.fm .cover svg{width:26px;height:26px;color:#fff}
+.fm .lbl{display:block;font-weight:900;font-size:12px;letter-spacing:.02em;color:var(--lm)}
+.fm .aud a{color:#fff;text-decoration:none}.fm .aud a:hover b{text-decoration:underline}
+.fm .aud b{overflow-wrap:anywhere}
+.fm:not(.live) .eq{display:none}
+@keyframes eq{from{height:4px}to{height:24px}}
+/* ask box */
+.askbox h2{font:400 clamp(30px,4.6vw,40px)/1.05 "Bagel Fat One",Nunito,sans-serif;margin-bottom:10px}
+.askbox .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:360px){.askbox .row{grid-template-columns:minmax(0,1fr)}}
+footer{text-align:center;padding:10px 16px 40px;font-weight:800;color:var(--mute)}
+footer span{color:var(--pk)}
+
+@media(prefers-reduced-motion:reduce){.tick div,.eq i{animation:none}.eq i{height:14px}html{scroll-behavior:auto}.post{transition:none}}
+</style>
+</head>
+<body data-aud="all">
+
+<div class="top"><div class="in">
+  <a class="url" href="#top"><svg viewBox="0 0 12 13" role="img" aria-label="Pixel logo of a test tube of purple liquid wearing headphones"><rect x="3" y="0" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="4" y="0" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="5" y="0" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="6" y="0" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="7" y="0" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="8" y="0" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="2" y="1" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="9" y="1" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="1" y="2" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="10" y="2" width="1.02" height="1.02" fill="#ff4f9a"/><rect x="0" y="3" width="1.02" height="1.02" fill="#e8317f"/><rect x="1" y="3" width="1.02" height="1.02" fill="#e8317f"/><rect x="3" y="3" width="1.02" height="1.02" fill="#14213d"/><rect x="4" y="3" width="1.02" height="1.02" fill="#14213d"/><rect x="5" y="3" width="1.02" height="1.02" fill="#14213d"/><rect x="6" y="3" width="1.02" height="1.02" fill="#14213d"/><rect x="7" y="3" width="1.02" height="1.02" fill="#14213d"/><rect x="8" y="3" width="1.02" height="1.02" fill="#14213d"/><rect x="10" y="3" width="1.02" height="1.02" fill="#e8317f"/><rect x="11" y="3" width="1.02" height="1.02" fill="#e8317f"/><rect x="0" y="4" width="1.02" height="1.02" fill="#e8317f"/><rect x="1" y="4" width="1.02" height="1.02" fill="#e8317f"/><rect x="3" y="4" width="1.02" height="1.02" fill="#14213d"/><rect x="4" y="4" width="1.02" height="1.02" fill="#ffffff"/><rect x="5" y="4" width="1.02" height="1.02" fill="#dff1ff"/><rect x="6" y="4" width="1.02" height="1.02" fill="#dff1ff"/><rect x="7" y="4" width="1.02" height="1.02" fill="#b5d8f5"/><rect x="8" y="4" width="1.02" height="1.02" fill="#14213d"/><rect x="10" y="4" width="1.02" height="1.02" fill="#e8317f"/><rect x="11" y="4" width="1.02" height="1.02" fill="#e8317f"/><rect x="0" y="5" width="1.02" height="1.02" fill="#e8317f"/><rect x="1" y="5" width="1.02" height="1.02" fill="#e8317f"/><rect x="3" y="5" width="1.02" height="1.02" fill="#14213d"/><rect x="4" y="5" width="1.02" height="1.02" fill="#ffffff"/><rect x="5" y="5" width="1.02" height="1.02" fill="#dff1ff"/><rect x="6" y="5" width="1.02" height="1.02" fill="#dff1ff"/><rect x="7" y="5" width="1.02" height="1.02" fill="#b5d8f5"/><rect x="8" y="5" width="1.02" height="1.02" fill="#14213d"/><rect x="10" y="5" width="1.02" height="1.02" fill="#e8317f"/><rect x="11" y="5" width="1.02" height="1.02" fill="#e8317f"/><rect x="3" y="6" width="1.02" height="1.02" fill="#14213d"/><rect x="4" y="6" width="1.02" height="1.02" fill="#ffffff"/><rect x="5" y="6" width="1.02" height="1.02" fill="#dff1ff"/><rect x="6" y="6" width="1.02" height="1.02" fill="#dff1ff"/><rect x="7" y="6" width="1.02" height="1.02" fill="#b5d8f5"/><rect x="8" y="6" width="1.02" height="1.02" fill="#14213d"/><rect x="3" y="7" width="1.02" height="1.02" fill="#14213d"/><rect x="4" y="7" width="1.02" height="1.02" fill="#c4a2ff"/><rect x="5" y="7" width="1.02" height="1.02" fill="#c4a2ff"/><rect x="6" y="7" width="1.02" height="1.02" fill="#c4a2ff"/><rect x="7" y="7" width="1.02" height="1.02" fill="#c4a2ff"/><rect x="8" y="7" width="1.02" height="1.02" fill="#14213d"/><rect x="3" y="8" width="1.02" height="1.02" fill="#14213d"/><rect x="4" y="8" width="1.02" height="1.02" fill="#8b4dff"/><rect x="5" y="8" width="1.02" height="1.02" fill="#8b4dff"/><rect x="6" y="8" width="1.02" height="1.02" fill="#8b4dff"/><rect x="7" y="8" width="1.02" height="1.02" fill="#c4a2ff"/><rect x="8" y="8" width="1.02" height="1.02" fill="#14213d"/><rect x="3" y="9" width="1.02" height="1.02" fill="#14213d"/><rect x="4" y="9" width="1.02" height="1.02" fill="#8b4dff"/><rect x="5" y="9" width="1.02" height="1.02" fill="#c4a2ff"/><rect x="6" y="9" width="1.02" height="1.02" fill="#8b4dff"/><rect x="7" y="9" width="1.02" height="1.02" fill="#8b4dff"/><rect x="8" y="9" width="1.02" height="1.02" fill="#14213d"/><rect x="3" y="10" width="1.02" height="1.02" fill="#14213d"/><rect x="4" y="10" width="1.02" height="1.02" fill="#8b4dff"/><rect x="5" y="10" width="1.02" height="1.02" fill="#8b4dff"/><rect x="6" y="10" width="1.02" height="1.02" fill="#8b4dff"/><rect x="7" y="10" width="1.02" height="1.02" fill="#8b4dff"/><rect x="8" y="10" width="1.02" height="1.02" fill="#14213d"/><rect x="4" y="11" width="1.02" height="1.02" fill="#14213d"/><rect x="5" y="11" width="1.02" height="1.02" fill="#8b4dff"/><rect x="6" y="11" width="1.02" height="1.02" fill="#8b4dff"/><rect x="7" y="11" width="1.02" height="1.02" fill="#14213d"/><rect x="5" y="12" width="1.02" height="1.02" fill="#14213d"/><rect x="6" y="12" width="1.02" height="1.02" fill="#14213d"/></svg>athenazitti</a>
+  <nav aria-label="Sections"><a href="#p-work">Projects</a><a href="#p-lab">Experience</a><a href="#p-pubs">Papers</a><a href="#p-photos">Photos</a></nav>
+  <a class="ask" href="mailto:atzitti@gmail.com" aria-label="Ask me: email atzitti@gmail.com">Ask me</a>
+</div></div>
+
+<header class="hdr" id="top">
+  <svg class="sky" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sky"></svg>
+  <div class="in">
+    <div>
+      <h1 class="title">dr athena<br>zitti</h1>
+      <div class="tag1"><span>protein scientist</span><span>events crew</span><span>entertainment writer</span></div>
+    </div>
+  </div>
+</header>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<div class="page">
+  <aside class="side">
+    <div class="card prof">
+      <div class="av" role="img" aria-label="Athena smiling in sunglasses in Paris, with the Eiffel Tower behind her"></div>
+      <h2>Dr Athena Zitti</h2>
+      <p>Cardiff and London. Protein science by day, live shows by night, and a publication on Asian music, film and TV in between.</p>
+    </div>
+    <div class="card">
+      <h3>Show me posts tagged</h3>
+      <div class="filt" role="group" aria-label="Show me posts tagged" id="tog">
+        <button type="button" data-a="all" aria-pressed="true">#everything</button>
+        <button type="button" data-a="lab" aria-pressed="false">#lab</button>
+        <button type="button" data-a="stage" aria-pressed="false">#stage</button>
+      </div>
+    </div>
+    <div class="card"><h3>About me</h3><ul class="facts" id="facts"></ul></div>
+    <div class="card links">
+      <a class="gbtn pk" href="https://www.linkedin.com/in/athena-zitti">LinkedIn</a>
+      <a class="gbtn" href="https://www.researchgate.net/profile/Athena-Zitti">ResearchGate</a>
+      <p class="cvlbl">View my CV</p>
+      <div class="cvrow">
+        <a class="gbtn lm" href="cv/athena-zitti-science-cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Science</a>
+        <a class="gbtn lm" href="cv/athena-zitti-events-cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Events</a>
+      </div>
+    </div>
+    <div class="b88" aria-label="Badges"><span>PhD<br>protein eng</span><span>mCoral<br>PDB: 9TAD</span><span>33 shows<br>14 promoters</span><span>Your Asian<br>Scene</span><span>Cardiff<br>and London</span><span>Greek and<br>English</span></div>
+  </aside>
+
+  <main class="feed" id="feed"></main>
+</div>
+
+<footer>made by Athena, between the bench and the barrier <span>✦</span></footer>
+
+<script>
+/* ===== SPOTIFY VIA LAST.FM =====================================
+   Paste your Last.fm username and API key between the quote marks.
+   Until both are filled in, the listening post stays hidden.     */
+const LASTFM_USER = '';
+const LASTFM_KEY  = '';
+/* ============================================================== */
+{
+/* content */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+
+/* sky: glossy bubbles and four-point sparkles */
+const star=(x,y,r,f)=>`<path d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="${f}"/>`;
+const orb=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffffff" fill-opacity=".22" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/><ellipse cx="${x-r*.35}" cy="${y-r*.4}" rx="${r*.3}" ry="${r*.16}" transform="rotate(-30 ${x-r*.35} ${y-r*.4})" fill="#fff" fill-opacity=".85"/>`;
+$('#sky').innerHTML=[[90,330,60],[1010,90,48],[640,370,34],[1130,330,70],[380,60,26],[820,250,22]].map(a=>orb(...a)).join('')
+  +[[200,90,22,'#fff'],[560,150,14,'#ff9cc6'],[930,370,18,'#fff'],[1090,200,12,'#c8f53b'],[60,170,12,'#fff'],[740,60,20,'#ffffff'],[470,330,10,'#c8f53b'],[300,250,9,'#ff9cc6']].map(a=>star(...a)).join('');
+
+const pitch={
+  all:"I'm a protein scientist with a PhD in molecular biology and protein engineering, where I designed and characterised engineered fluorescent proteins for next-generation bioimaging applications. Away from the bench I work VIP and artist services at live shows, and I run Your Asian Scene.",
+  lab:"I'm a protein scientist with a PhD in molecular biology and protein engineering. I work across the full engineering cycle, from structure-guided design and mutagenesis to recombinant expression, purification, biophysical characterisation and X-ray crystallography. I'm now training in molecular dynamics as an Associate Researcher at Cardiff University.",
+  stage:"I work VIP and artist services at live shows: 33 shows for 14 promoters since November 2024, from Wembley to K-pop tours in London and Paris. I also founded Your Asian Scene, a publication on Asian music, film and TV."
+};
+const facts=[['PhD in molecular biology and protein engineering, Cardiff University','var(--co)'],['Based in Cardiff and London','var(--bl)'],['Greek and English, learning Mandarin and Korean','var(--ye)'],['Founder and editor of Your Asian Scene','var(--co)'],['Solved a protein structure (PDB: 9TAD)','var(--bl)']];
+
+const tlLab=[
+  ['Nov 2026 – now','Associate Researcher, Cardiff University','A computational project: learning to code, and to prepare, run and analyse my own molecular dynamics simulations.'],
+  ['2021 – 2025','Doctoral Researcher, Cardiff University','PhD in Molecular Biology and Protein Engineering. Thesis: Engineering Fluorescent Proteins for Next-Generation Bioimaging Applications. Supervisor: Prof Dafydd Jones.'],
+  ['2022 – 2026','Cardiff liaison and protein production, National Physical Laboratory partnership','Go-between for the Cardiff and NPL teams. Produced the proteins at Cardiff for NPL scientists to analyse.'],
+  ['Apr – May 2024','Visiting Researcher, University of Waikato, NZ','Trained in RNA handling, ribosome display and phage display; generated peptide libraries against nanobody antigen targets.'],
+  ['2021 – 2025','Postgraduate Demonstrator, Cardiff University','Practicals, seminars, project-student supervision and marking.'],
+  ['Mar – Jul 2020','Shift Manager, Covid-19 response, Public Health Wales','Management team; quality control of diagnostic reagents for patient testing.'],
+  ['2016 – 2020','MBiochem Biochemistry (2:1), Cardiff University','Thesis on switch-on fluorescent proteins via association-based dimerisation.']
+];
+const tlStg=[
+  ['Nov 2026 – now','Freelance concert photographer','Shooting live shows.'],
+  ['Nov 2024 – now','Live events crew, VIP and artist services','33 shows for 14 promoters, including VIP Nation and Live Nation, StudioPav and ONION Production.'],
+  ['Jul 2023 – now','Founder and editor, Your Asian Scene','Music, concerts, film and TV from across Asia. Self-built site launched 23 October 2026.'],
+  ['Jul 2026','Brand representative (volunteer), Wonhwa','Represented Trinicell at the Tones of Beauty expo.'],
+  ['2024 – 2025','Treasurer, Korean Society, Cardiff University Students\' Union','Budget, risk assessments and ticket sales.']
+];
+const tech=[
+  ['Molecular biology',['Construct and primer design','Site-directed mutagenesis','PCR and cloning','Sequence verification']],
+  ['Protein production',['Recombinant expression in E. coli','IMAC (His-tag) and SEC on ÄKTA Pure','SDS-PAGE']],
+  ['Characterisation and structure',['UV-vis and fluorescence spectroscopy','Western blotting','X-ray crystallography (CCP4, Coot)','Crystallisation screening (Mosquito)']],
+  ['Display, cells and computation',['Ribosome and phage display','Mammalian cell culture and transfection','Confocal microscopy','PyMOL; MD-guided design','Molecular dynamics: setting up, running and analysing simulations (in training)','Benchling']]
+];
+const crew=[
+  ['Show day',['VIP check-in','Fan engagement activities','Queue and line control','Merch and benefit packages','Wristbands','Ticketing','Crowd control']],
+  ['Artist side',['Airport pick-ups','Artist hotel set-up','Backstage hospitality set-up','Green rooms','Rider purchasing','Venue and hotel logistics']],
+  ['Promoters',['VIP Nation','Live Nation','StudioPav','ONION Production','ENVOL','HIKoreanLondon','Kooky','Please & Thank You','Hellolive','4BB','Mod One','NACE','Korean Concert Factory','237 Global']],
+  ['Artists',['Harry Styles','Bad Bunny','Taemin','WOODZ','KARD','P1HARMONY','SF9','EVNNE','KINO','Yuki Chiba','Lücy','Lee Youngji','Bryson Tiller','ARTMS','JUSTB','ONEPACT','Kang Yuchan','8TURN','XLOV','Rolling Quartz','From20','Gaho & Kave','ALL(H)OURS','2Z','Junhee','Dept','Mad Tsai','Tiffany Day']]
+];
+
+/* selected work, k: lab or stg */
+const work=[
+  {k:'lab',side:'Lab',file:'mCoral.pdb',t:'mCoral: a pH-responsive red fluorescent protein',meta:'First author · Int J Mol Sci 2025',
+   s:[['Brief','Alter the chromophore chemistry of mCherry, one of the most widely used red fluorescent proteins, to introduce new properties while retaining its brightness.'],
+      ['What I did','Introduced a single M66C substitution, converting the chromophore thioether to a thiol. Expressed the variant in E. coli; purified it by IMAC and size-exclusion chromatography; characterised absorbance as a function of pH; and determined its crystal structure (CCP4, Coot).'],
+      ['Result','mCoral is pH-responsive, more tolerant of hydrogen peroxide, and close to mCherry in brightness. Structure deposited as PDB: 9TAD. MD simulations revealed a small water-filled cavity and a narrower water exit channel.']],
+   g:['Site-directed mutagenesis','X-ray crystallography','Spectroscopy']},
+  {k:'lab',side:'Lab',file:'nanobody_sensor.doc',t:'Engineering nanobody-based biosensors',meta:'Cardiff–Waikato–Montreal · 2024',
+   s:[['Brief','Engineer nanobodies for the incorporation of non-natural amino acids, to guide the orientation of their attachment on carbon nanotubes.'],
+      ['What I did','Selected residues in silico for site-specific incorporation of non-natural amino acids. At the University of Waikato, trained in ribosome and phage display and generated peptide libraries against nanobody antigen targets.'],
+      ['Result','Funded by the BBSRC International Partnership Fund (£31,000), the Cardiff–Waikato Seedcorn Fund (£5,000) and the Taith Research Mobility Fund (£2,610).']],
+   g:['Non-natural amino acids','Phage display','Grant funding']},
+  {k:'lab',side:'Lab',file:'raman_probes.doc',t:'Genetically encoded Raman probes',meta:'J Phys Chem Lett 2026',
+   s:[['Brief','Stimulated Raman scattering (SRS) microscopy lacks genetically encodable tags equivalent to fluorescent proteins.'],
+      ['What I did','Engineered far-red fluorescent proteins carrying non-natural amino acids as candidate SRS probes, working with the physicists Paola Borri and Wolfgang Langbein, and explained the biology to the physics team.'],
+      ['Result','Published as Genetically encoding SRS probes using infrared fluorescent proteins (J Phys Chem Lett 2026).']],
+   g:['Protein engineering','Interdisciplinary work']},
+  {k:'stg',side:'Stage',file:'vip_services.txt',t:'VIP and artist services',meta:'Live events crew · November 2024 to now',
+   s:[['Brief','Run the VIP and artist side of shows, from stadiums to club-sized K-pop dates.'],
+      ['What I did','VIP check-in, queues and merch packages for VIP Nation and Live Nation. For ONION Production: airport pick-ups, backstage hospitality and green-room set-up, fan engagement activities, benefit-package wristbands, line control and merch. For StudioPav: artist hotel set-up, fan engagement activities, crowd control and ticketing.'],
+      ['Result','33 shows for 14 promoters, including Harry Styles at Wembley (three nights), Bad Bunny at Tottenham Hotspur Stadium and WOODZ in Paris.']],
+   g:['Artist hospitality','VIP services','Crowd management']},
+  {k:'stg',side:'Stage',file:'your_asian_scene.html',t:'Your Asian Scene',meta:'Founder and editor · July 2023 to now',
+   s:[['Brief','A home for coverage of music, concerts, film and TV from East, South, Southeast and Central Asia, with room for emerging artists.'],
+      ['What I did','Started it on Instagram as Your Asian Music Inspo, rebranded it, then designed, built and launched a WordPress site myself on 23 October 2026. Added the Amplified strand for emerging artists and a Spotify playlist.'],
+      ['Result','Bylined interviews, reviews and features, including an interview with Hongza and a live review of Tabber at Heaven.']],
+   g:['Editing','Music journalism','Web building']}
+];
+
+const pubs=[
+  ['<b>Zitti A</b> et al. Structure, function and dynamics of mCoral, a pH-responsive engineered variant of the mCherry fluorescent protein with improved hydrogen peroxide tolerance. <i>Int J Mol Sci</i> 2025. First author.','10.3390/ijms27010154'],
+  ['Kurttila M, …, <b>Zitti A</b> et al. Environmental dipolar relaxation during excited-state proton transfer in green fluorescent protein. <i>J Am Chem Soc</i> 2026.','10.1021/jacs.5c21097'],
+  ['Regan D, …, <b>Zitti A</b> et al. Genetically encoding stimulated Raman scattering probes for cell imaging using infrared fluorescent proteins. <i>J Phys Chem Lett</i> 2026.','10.1021/acs.jpclett.6c02085'],
+  ['Ahmed RD, …, <b>Zitti A</b> et al. MD-guided design of a brighter sfGFP variant. <i>Commun Chem</i> 2025. Co-first author.','10.1038/s42004-025-01573-4'],
+  ['<b>Zitti A</b>, Jones DD. Expanding the genetic code: a non-natural amino acid story. <i>The Biochemist</i> 45(1) 2023. Feature, first author.','10.1042/bio_2023_102']
+];
+const fund=['BBSRC International Partnership Fund: £31,000','Cardiff–Waikato Seedcorn Fund: £5,000','Taith Research Mobility Fund: £2,610'];
+
+/* fun: pixel icons */
+const ic={
+  note:["..kkkkkk","..k....k","..k....k","..k....k","kkk..kkk","kkk..kkk","........"],
+  cam:["..kk....","kkkkkkkk","k..yy..k","k.y..y.k","k..yy..k","kkkkkkkk","........"],
+  chat:["kkkkkkk.","k.....k.","k.k.k.k.","k.....k.","kkkkkkk.",".k......","........"],
+  code:["........",".k....k.","k..k...k","k...k..k",".k....k.","........","........"]
+};
+/* photos in img/, [file, width, height, caption, alt] */
+const snaps={
+  move:[
+    ['run.jpg',618,1100,'Cardiff Half 2025','Athena giving a thumbs up after the Cardiff Half 2025, wearing a Team Cardiff shirt, race bib and medal'],
+    ['hike.jpg',825,1100,'Skirrid Fawr summit','Athena sitting cross-legged on the summit trig point of Skirrid Fawr, making peace signs'],
+    ['gym.jpg',310,552,'Locked in','Mirror selfie of Athena sitting on a gym bench with headphones on']],
+  bts:[
+    ['woodz-paris.jpg',618,1100,'WOODZ @ Salle Pleyel in Paris','Athena in the foyer of Salle Pleyel in Paris, with an all-access pass for the WOODZ show'],
+    ['p1harmony.jpg',768,1024,'P1HARMONY @ OVO Arena Wembley','Athena holding up an all-access pass on the floor of a P1HARMONY concert at OVO Arena Wembley, with fans waiting in front of the stage']],
+  /* the two crew photos, stacked on top of each other */
+  btsStack:[
+    ['crew.jpg',1024,768,'Kooky crew for 8TURN','Group selfie of the Kooky crew for the 8TURN show, in black t-shirts backstage'],
+    ['before-doors.jpg',480,360,'Yuki Chiba crew','Athena and four other members of the Yuki Chiba show crew standing together on an empty venue floor under the lighting rig']]
+};
+
+const fun=[
+  ['note','Asian music, film and TV','The reason Your Asian Scene exists. Ask me about the Amplified strand and the emerging artists it features.'],
+  ['cam','Concert photography','Shooting live shows freelance since November 2026.'],
+  ['chat','Languages','Greek and English, plus about an hour a day of Mandarin and Korean.'],
+  ['code','Building things online','I’m teaching myself how to build a website. Your Asian Scene was the first one I designed and launched on my own.']
+];
+
+/* ---- render helpers ---- */
+const tlHTML=a=>`<ul class="tl">${a.map(([w,t,d])=>`<li><span class="when">${esc(w)}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></li>`).join('')}</ul>`;
+const cloudHTML=g=>`<div class="cloud">${g.map(([h,a])=>`<h3>${esc(h)}</h3><div>${a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div>`;
+const figHTML=a=>a.map(([f,w,h,c,alt])=>`<figure><img src="img/${f}" width="${w}" height="${h}" loading="lazy" alt="${esc(alt)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+const icon=g=>`<svg viewBox="0 0 8 7" aria-hidden="true">${g.map((r,y)=>[...r].map((c,x)=>c=='k'?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="currentColor"/>`:c=='y'?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="#ff4f9a"/>`:'').join('')).join('')}</svg>`;
+const kName={lab:'#lab',stg:'#stage',both:'#lab #stage'};
+/* one post: k is lab, stg or both */
+const post=(id,k,body,tags,extra='')=>`<article class="post ${k}" id="${id}" data-k="${k}"><div class="ph"><span class="mini" aria-hidden="true"></span><b>athenazitti</b>${extra||`<span class="k">${kName[k]}</span>`}</div>${body}${tags&&tags.length?`<div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</article>`;
+
+/* project posts from the work array */
+const workPost=(w,id)=>post(id,w.k,`<div class="pb"><p class="meta">${esc(w.meta)}</p><h2>${esc(w.t)}</h2>${w.s.map(([h,p])=>`<h3>${esc(h)}</h3><p>${esc(p)}</p>`).join('')}</div>`,w.g);
+
+const posts=[
+  post('p-hi','both',`<div class="pb"><p class="big" id="pitch"></p></div>`,['about me','protein science','live events','Your Asian Scene'],`<span class="pin">pinned</span>`),
+  workPost(work[0],'p-work'),
+  workPost(work[3],'p-vip'),
+  workPost(work[1],'p-nano'),
+  workPost(work[4],'p-yas'),
+  workPost(work[2],'p-raman'),
+  post('p-lab','lab',`<div class="pb"><h2>Lab notebook</h2>${tlHTML(tlLab)}</div>`,['experience','research']),
+  post('p-gig','stg',`<div class="pb"><h2>Gig diary</h2>${tlHTML(tlStg)}</div>`,['experience','live events']),
+  post('p-tech','lab',`<div class="pb"><h2>Techniques</h2>${cloudHTML(tech)}</div>`,['skills','wet lab','structural biology']),
+  post('p-crew','stg',`<div class="pb"><h2>Crew pass</h2>${cloudHTML(crew)}</div>`,['skills','VIP','artist hospitality']),
+  post('p-pubs','lab',`<div class="pb"><h2>Published</h2><ol class="pl">${pubs.map(p=>`<li>${p[0]} <a href="https://doi.org/${p[1]}">doi:${p[1]}</a></li>`).join('')}</ol></div>`,['papers','peer reviewed']),
+  post('p-fund','lab',`<div class="quote"><p class="meta">Funding won in 2024</p><strong>£38,610</strong><ul>${fund.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`,['grants','BBSRC']),
+  post('p-photos','both',`<p class="setcap"><b>On the move.</b> Running, hiking and the gym: how I clear my head.</p><div class="set m3">${figHTML(snaps.move)}</div><div style="height:16px"></div>`,['outside the lab','running','hiking','gym'],`<span class="k">#off the clock</span>`),
+  post('p-bts','stg',`<p class="setcap"><b>Behind the scenes.</b> Show days from the other side of the barrier.</p><div class="set bts">${figHTML(snaps.bts)}<div class="stk">${figHTML(snaps.btsStack)}</div></div><div style="height:16px"></div>`,['behind the scenes','crew life']),
+  post('p-fun','both',`<div class="pb"><p class="asked"><b>Asked:</b> what could you talk about all night?</p><div class="fun">${fun.map(([i,t,d])=>`<div>${icon(ic[i])}<span><h3>${esc(t)}</h3><p>${esc(d)}</p></span></div>`).join('')}</div></div>`,['off the clock'],`<span class="k">#off the clock</span>`),
+  post('p-fm','both fm',`<div class="aud" aria-live="polite"><span class="cover" id="fmArt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></span><div><span class="lbl" id="fmLbl">On my headphones</span><a id="fmLink" href="https://www.last.fm/"><b id="fmTrack">Loading…</b></a><span id="fmArtist"></span></div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>`,['on repeat','music'],`<span class="k">#off the clock</span>`),
+  post('p-now','stg',`<div class="aud"><a class="play" href="https://yourasianscene.com" aria-label="Read it on Your Asian Scene"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg></a><div><b>Latest on Your Asian Scene</b><span>Hongza, interview (December 2026)</span></div><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>`,['now playing','Your Asian Scene']),
+  post('p-ask','both',`<div class="pb askbox"><h2>Ask me anything</h2><p>Protein science and biotech roles, research collaborations, live events and touring, or writing about Asian music and film. Based in Cardiff and London, happy to travel.</p><div class="row"><a class="gbtn pk" href="mailto:atzitti@gmail.com">Contact me</a><a class="gbtn" href="https://www.linkedin.com/in/athena-zitti">LinkedIn</a><a class="gbtn" href="https://www.researchgate.net/profile/Athena-Zitti">ResearchGate</a><a class="gbtn" href="https://yourasianscene.com">Your Asian Scene</a></div></div>`,['say hello'],`<span class="k">open inbox</span>`)
+];
+$('#feed').innerHTML=posts.join('');
+
+/* live listening from Last.fm (Spotify scrobbles to it) */
+const fm=$('#p-fm');
+if(!LASTFM_USER||!LASTFM_KEY){fm.remove()}else{
+  fm.dataset.k='both';
+  const ago=t=>{const m=Math.round((Date.now()/1000-t)/60);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
+  const blank='2a96cbd8b46e442fc41c2b86b821562f';
+  async function fmLoad(){
+    try{
+      const r=await fetch('https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&format=json&limit=1&user='+encodeURIComponent(LASTFM_USER)+'&api_key='+encodeURIComponent(LASTFM_KEY));
+      const t=(await r.json()).recenttracks.track[0];
+      if(!t)throw 0;
+      const now=!!(t['@attr']&&t['@attr'].nowplaying=='true');
+      fm.classList.toggle('live',now);
+      $('#fmLbl').textContent=now?'Listening now':'Last played'+(t.date?' · '+ago(+t.date.uts):'');
+      $('#fmTrack').textContent=t.name;
+      $('#fmArtist').textContent=t.artist['#text']||t.artist.name||'';
+      $('#fmLink').href=t.url;
+      const img=(t.image||[]).map(i=>i['#text']).filter(Boolean).pop();
+      const art=$('#fmArt');
+      if(img&&!img.includes(blank)){
+        if(art.tagName!='IMG'){const el=document.createElement('img');el.className='cover';el.id='fmArt';el.alt='';art.replaceWith(el)}
+        $('#fmArt').src=img;
+      }
+    }catch(_){if(!$('#fmTrack').dataset.ok)fm.remove()}
+    if(document.body.contains(fm))$('#fmTrack').dataset.ok=1;
+  }
+  fmLoad();setInterval(()=>{if(!document.hidden&&document.body.contains(fm))fmLoad()},30000);
+}
+$('#facts').innerHTML=facts.map(([t])=>`<li>${esc(t)}</li>`).join('');
+const tk=crew[3][1].concat(['Your Asian Scene','PDB: 9TAD']);
+$('#tick').innerHTML=(tk.map(x=>`<span>${esc(x)}</span><i>✦</i>`).join('')).repeat(2);
+
+/* #everything / #lab / #stage: reorders and highlights, never hides */
+const pinned=['p-hi'],last=['p-ask'];
+function setAud(a){
+  document.body.dataset.aud=a;
+  $('#tog').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==a));
+  $('#pitch').textContent=pitch[a];
+  const want=a=='lab'?'lab':a=='stage'?'stg':'';
+  document.querySelectorAll('.post').forEach(p=>{
+    const k=p.dataset.k;
+    p.style.order=pinned.includes(p.id)?-1:last.includes(p.id)?9:!want?0:k==want?1:k=='both'?2:3;
+    p.classList.toggle('hit',!!want&&k==want);
+  });
+  try{localStorage.setItem('az-aud2',a)}catch(_){}
+}
+$('#tog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAud(b.dataset.a)});
+let saved='all';try{saved=localStorage.getItem('az-aud2')||'all'}catch(_){}
+setAud(pitch[saved]?saved:'all');
+}
+</script>
+</body>
+</html>
